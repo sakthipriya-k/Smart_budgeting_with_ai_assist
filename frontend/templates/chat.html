@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartBudget Bot</title>
+</head>
+<body>
+<h2>Smart Budget Bot</h2>
+<form id="chat-form">
+    <input type="text" id="user-message" placeholder="Ask me..." required />
+    <button type="submit">Send</button>
+</form>
+<div id="bot-reply" style="margin-top:20px; border:1px solid #ccc; padding:10px;"></div>
+
+<script>
+const form = document.getElementById("chat-form");
+form.onsubmit = async (e) => {
+    e.preventDefault();
+    const message = document.getElementById("user-message").value;
+    const res = await fetch("", {
+        method: "POST",
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `message=${encodeURIComponent(message)}`
+    });
+    const data = await res.json();
+    document.getElementById("bot-reply").innerText = data.reply;
+};
+</script>
+</body>
+</html>

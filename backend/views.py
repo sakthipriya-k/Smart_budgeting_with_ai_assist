@@ -10,7 +10,22 @@ import pytesseract
 from PIL import Image
 import re
 import os
+import json
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
+from .ollama_utils import ask_ollama
+from django.http import JsonResponse
+from django.shortcuts import render
 
+@login_required
+@csrf_exempt
+def chat_bot_view(request):
+    if request.method == "POST":
+        user_message = request.POST.get("message", "")
+        bot_reply = ask_ollama(user_message)
+        return JsonResponse({"reply": bot_reply})
+    return JsonResponse({"reply": "⚠️ Invalid request"})
 # ✅ Tesseract path
 pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
 
